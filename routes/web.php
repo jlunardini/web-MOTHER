@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\SettingsController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -24,3 +24,5 @@ Route::post('/logout', [\App\Http\Controllers\AuthController::class, 'destroy'])
     ->name('logout');
 
 Route::resource('/posts', \App\Http\Controllers\PostController::class);
+
+Route::get('/settings', [SettingsController::class, 'index'])->name('settings');

@@ -4,6 +4,7 @@
     import type { Snippet } from "svelte";
     import Alert from "@/components/Alert.svelte";
     import Theme from "@/components/Theme.svelte";
+    import Settings from "@/components/Settings.svelte";
 
     let { children }: { children: Snippet } = $props();
 </script>
@@ -18,18 +19,10 @@
 
         <div class="inline-flex gap-3">
             <Theme />
-
-            {#if $page.props.auth.user}
-                <Link href="/posts/create"><CirclePlus size={16} /></Link>
-                <button
-                    use:inertia={{ href: "/logout", method: "post" }}
-                    class="cursor-pointer"><LogOut size={16} /></button
-                >
-            {/if}
-
             {#if !$page.props.auth.user}
                 <Link href="/login"><LogIn size={16} /></Link>
             {/if}
+            <Settings />
         </div>
     </nav>
 
